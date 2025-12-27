@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Psychometric Mini Quiz – Finder</title>
+  <style>
+    :root{
+      --yellow: #ffd60a;      /* Bright yellow */
+      --peach: #ff9f1c;       /* Peach orange */
+      --lavender: #c8b6ff;    /* Soft lavender purple */
+      --light-bg: #fff8e6;     /* Very light creamy background */
+      --card-bg: #ffffff;
+      --text-dark: #333333;
+      --accent: #ff6f61;      /* Coral accent for buttons */
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+    body{
+      background:linear-gradient(135deg, var(--lavender), var(--peach));
+      min-height:100vh;
+      color:var(--text-dark);
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 6%;
+      background:rgba(255,255,255,0.85);
+      backdrop-filter:blur(10px);
+      position:sticky;
+      top:0;
+      z-index:100;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+    .logo{
+      font-size:28px;
+      font-weight:900;
+      color:var(--yellow);
+      text-shadow:1px 1px 2px rgba(0,0,0,0.15);
+    }
+    nav a{
+      color:var(--text-dark);
+      text-decoration:none;
+      margin:0 12px;
+      font-weight:600;
+      transition:color .3s;
+    }
+    nav a:hover{color:var(--peach);}
+    .container{
+      max-width:900px;
+      margin:40px auto;
+      padding:30px;
+      background:var(--card-bg);
+      border-radius:28px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.15);
+    }
+    h1{
+      text-align:center;
+      margin-bottom:12px;
+      color:var(--peach);
+      font-size:32px;
+    }
+    p.desc{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:16px;
+      color:var(--text-dark);
+    }
+    .progress-container{
+      width:100%;
+      height:12px;
+      background:var(--light-bg);
+      border-radius:10px;
+      overflow:hidden;
+      margin-bottom:30px;
+      box-shadow:inset 0 2px 5px rgba(0,0,0,0.1);
+    }
+    .progress-bar{
+      width:0%;
+      height:100%;
+      background:linear-gradient(90deg, var(--yellow), var(--peach));
+      border-radius:10px;
+      transition:width 0.6s ease;
+    }
+    .question{
+      margin-bottom:24px;
+      padding:20px;
+      border-radius:20px;
+      background:var(--light-bg);
+      transition:transform .3s, box-shadow .3s;
+      opacity:0;
+      transform:translateY(20px);
+    }
+    .question.visible{
+      opacity:1;
+      transform:translateY(0);
+    }
+    .question:hover{
+      transform:translateY(-5px);
+      box-shadow:0 12px 25px rgba(0,0,0,0.15);
+    }
+    .question h3{
+      margin-bottom:12px;
+      font-size:18px;
+      color:var(--text-dark);
+    }
+    label{
+      display:block;
+      margin-bottom:10px;
+      font-size:15px;
+      cursor:pointer;
+      padding:10px;
+      border-radius:12px;
+      transition:background .3s;
+    }
+    label:hover{
+      background:rgba(255,159,28,0.15);
+    }
+    input[type="radio"]{
+      margin-right:10px;
+      accent-color:var(--peach);
+      transform:scale(1.2);
+    }
+    #submitBtn{
+      display:block;
+      margin:30px auto 0;
+      padding:14px 32px;
+      border:none;
+      border-radius:30px;
+      background:linear-gradient(135deg, var(--peach), var(--yellow));
+      color:white;
+      font-weight:700;
+      font-size:18px;
+      cursor:pointer;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+      transition:transform .3s, box-shadow .3s;
+    }
+    #submitBtn:hover{
+      transform:translateY(-5px) scale(1.05);
+      box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    }
+    #resultBox{
+      margin-top:30px;
+      padding:30px;
+      border-radius:24px;
+      background:linear-gradient(135deg, var(--lavender), var(--peach));
+      color:white;
+      display:none;
+      text-align:center;
+      animation:fadeIn 0.8s ease-out;
+      box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    }
+    #resultBox h2{
+      margin-bottom:12px;
+      font-size:28px;
+      color:linear-gradient(orange);
+    }
+    #resultBox p{
+      font-size:18px;
+    }
+    .career-img{
+      max-width:100%;
+      height:auto;
+      border-radius:20px;
+      margin:20px auto;
+      display:block;
+      box-shadow:0 10px 20px rgba(0,0,0,0.2);
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:scale(0.9);}
+      to{opacity:1;transform:scale(1);}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Finder</div>
+  <nav>
+    <a href="project.html">Home</a>
+    <a href="test.html">Psychometric Test</a>
+    <a href="trends.html">Trends</a>
+    <a href="career path.html">Career Path</a>
+     <a href="college predictor.html">College Predictor</a>
+    <a href="about.html">About</a>
+  </nav>
+</header>
+
+<div class="container">
+  <h1>Psychometric Mini Quiz 🎉</h1>
+  <p class="desc">Answer honestly to discover exciting career clusters that match your personality and interests!</p>
+
+  <div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+
+  <form id="quizForm">
+    <div class="question">
+      <h3>1. You enjoy solving logical problems and puzzles. 🧩</h3>
+      <label><input type="radio" name="q1" value="tech"> Strongly agree</label>
+      <label><input type="radio" name="q1" value="tech"> Agree</label>
+      <label><input type="radio" name="q1" value="neutral"> Neutral</label>
+      <label><input type="radio" name="q1" value="other"> Disagree</label>
+    </div>
+
+    <div class="question">
+      <h3>2. You like helping people by listening to their problems. ❤️</h3>
+      <label><input type="radio" name="q2" value="social"> Strongly agree</label>
+      <label><input type="radio" name="q2" value="social"> Agree</label>
+      <label><input type="radio" name="q2" value="neutral"> Neutral</label>
+      <label><input type="radio" name="q2" value="other"> Disagree</label>
+    </div>
+
+    <div class="question">
+      <h3>3. You enjoy designing, drawing or creating visual content. 🎨</h3>
+      <label><input type="radio" name="q3" value="creative"> Strongly agree</label>
+      <label><input type="radio" name="q3" value="creative"> Agree</label>
+      <label><input type="radio" name="q3" value="neutral"> Neutral</label>
+      <label><input type="radio" name="q3" value="other"> Disagree</label>
+    </div>
+
+    <div class="question">
+      <h3>4. You like planning events, leading teams and taking decisions. 👔</h3>
+      <label><input type="radio" name="q4" value="business"> Strongly agree</label>
+      <label><input type="radio" name="q4" value="business"> Agree</label>
+      <label><input type="radio" name="q4" value="neutral"> Neutral</label>
+      <label><input type="radio" name="q4" value="other"> Disagree</label>
+    </div>
+
+    <div class="question">
+      <h3>5. You feel excited about new technologies and gadgets. 💻</h3>
+      <label><input type="radio" name="q5" value="tech"> Strongly agree</label>
+      <label><input type="radio" name="q5" value="tech"> Agree</label>
+      <label><input type="radio" name="q5" value="neutral"> Neutral</label>
+      <label><input type="radio" name="q5" value="other"> Disagree</label>
+    </div>
+
+    <button type="button" id="submitBtn">Get Your Career Suggestions 🚀</button>
+  </form>
+
+  <div id="resultBox">
+    <h2>Congratulations! 🎊</h2>
+    <img id="careerImage" class="career-img" src="" alt="Career illustration">
+    <p id="resultText"></p>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+<script>
+  // Progress bar and question animation on load
+  window.addEventListener('load', () => {
+    const questions = document.querySelectorAll('.question');
+    questions.forEach((q, index) => {
+      setTimeout(() => {
+        q.classList.add('visible');
+      }, index * 200);
+    });
+  });
+
+  // Update progress on input change
+  const inputs = document.querySelectorAll('input[type="radio"]');
+  const progressBar = document.getElementById('progressBar');
+  const totalQuestions = 5;
+
+  function updateProgress() {
+    let answered = 0;
+    ["q1","q2","q3","q4","q5"].forEach(q => {
+      if (document.querySelector(`input[name="${q}"]:checked`)) answered++;
+    });
+    const percent = (answered / totalQuestions) * 100;
+    progressBar.style.width = percent + '%';
+  }
+
+  inputs.forEach(input => input.addEventListener('change', updateProgress));
+
+  // Submit logic
+  document.getElementById("submitBtn").addEventListener("click", function () {
+    let answered = 0;
+    ["q1","q2","q3","q4","q5"].forEach(q => {
+      if (document.querySelector(`input[name="${q}"]:checked`)) answered++;
+    });
+    if (answered < 5) {
+      alert("Please answer all questions to get your personalized suggestions! 😊");
+      return;
+    }
+
+    const form = document.getElementById("quizForm");
+    const data = new FormData(form);
+    const scores = {tech:0, social:0, creative:0, business:0, neutral:0, other:0};
+
+    for (const [key, value] of data.entries()) {
+      if (value === 'tech' || value === 'social' || value === 'creative' || value === 'business') {
+        scores[value] += 2;  // Strong/agree give higher weight
+      } else if (value === 'neutral') {
+        scores.neutral += 1;
+      }
+    }
+
+    let maxScore = 0;
+    let bestType = 'tech';
+    for (let type in scores) {
+      if (type !== 'neutral' && type !== 'other' && scores[type] > maxScore) {
+        maxScore = scores[type];
+        bestType = type;
+      }
+    }
+
+    let message = "";
+    let imageUrl = "";
+
+    if (bestType === "tech"){
+      message = "Tech Wizard! 🚀 You lean towards technology careers. Explore exciting roles like Software Developer, Data Analyst, Cybersecurity Specialist, or AI Engineer.";
+      imageUrl = "https://img.freepik.com/premium-vector/coding-career-flat-concept-vector-spot-illustration_151150-13742.jpg";
+    } else if (bestType === "social"){
+      message = "People Person! 🤗 You're people-oriented. Consider fulfilling careers like Psychologist, Teacher, Counselor, HR Professional, or Social Worker.";
+      imageUrl = "https://today.ucsd.edu/news_uploads/_social/Career_counseling_hero.png";
+    } else if (bestType === "creative"){
+      message = "Creative Spark! ✨ You have an artistic soul. Look into UI/UX Designer, Graphic Designer, Animator, Content Creator, or Architect.";
+      imageUrl = "https://extendedstudies.ucsd.edu/getmedia/259888b9-19cd-4c46-9394-2776c51b5baf/850x567-Latest-Trends-in-Digital-Design-and-Creative.jpg";
+    } else if (bestType === "business"){
+      message = "Leader & Strategist! 💼 You love planning and leading. Explore Business Analyst, Manager, Entrepreneur, Marketing Specialist, or Finance roles.";
+      imageUrl = "https://www.shutterstock.com/shutterstock/photos/2159390613/display_1500/stock-vector-council-meeting-and-ceo-head-discussion-male-and-female-entrepreneurs-or-leaders-sit-at-round-2159390613.jpg";
+    }
+
+    const resultText = document.getElementById("resultText");
+    const resultBox = document.getElementById("resultBox");
+    const careerImg = document.getElementById("careerImage");
+
+    resultText.textContent = message;
+    careerImg.src = imageUrl;
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView({behavior: "smooth"});
+
+    // Fun confetti celebration!
+    confetti({
+      particleCount: 150,
+      spread: 70,
+      origin: { y: 0.6 },
+      colors: ['#ffd60a', '#ff9f1c', '#c8b6ff', '#ff6f61']
+    });
+  });
+</script>
+</body>
+</html>

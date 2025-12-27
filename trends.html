@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Career Trends – Finder</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root{
+      --peach: #ff8c00; /* Peach orange */
+      --light-yellow: #ffd60a; /* Light bright yellow */
+      --purple: #c8b6ff; /* Soft lavender purple */
+      --light-bg: #fff0e6; /* Very light peach cream */
+      --card-bg: #ffffff;
+      --text-dark: #4a2000;
+      --shadow: rgba(200, 182, 255, 0.3);
+    }
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Arial,sans-serif;}
+    body{
+      background:linear-gradient(135deg, var(--light-bg), #ffebd1, #f8e6ff);
+      min-height:100vh;
+      color:var(--text-dark);
+    }
+    header{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:15px 6%;
+      background:rgba(255,255,255,0.9);
+      backdrop-filter:blur(10px);
+      position:sticky;
+      top:0;
+      z-index:100;
+      box-shadow:0 4px 10px var(--shadow);
+    }
+    .logo{
+      font-size:28px;
+      font-weight:900;
+      color:var(--peach);
+      text-shadow:1px 1px 2px rgba(0,0,0,0.15);
+    }
+    nav a{
+      color:var(--text-dark);
+      text-decoration:none;
+      margin:0 12px;
+      font-weight:600;
+      transition:color .3s;
+    }
+    nav a:hover{color:var(--purple);}
+    .container{
+      max-width:1100px;
+      margin:40px auto;
+      padding:30px;
+    }
+    h1{
+      text-align:center;
+      margin-bottom:12px;
+      color:var(--peach);
+      font-size:34px;
+    }
+    p.desc{
+      text-align:center;
+      margin-bottom:40px;
+      font-size:17px;
+      color:var(--text-dark);
+    }
+    .tabs{
+      display:flex;
+      justify-content:center;
+      margin-bottom:30px;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+    .tab-btn{
+      padding:10px 20px;
+      background:var(--card-bg);
+      border:2px solid var(--light-yellow);
+      border-radius:20px;
+      cursor:pointer;
+      font-weight:600;
+      transition:background .3s, color .3s;
+    }
+    .tab-btn.active{
+      background:linear-gradient(135deg, var(--peach), var(--purple));
+      color:white;
+    }
+    .tab-content{
+      display:none;
+    }
+    .tab-content.active{
+      display:block;
+      animation:fadeIn 0.8s ease-out;
+    }
+    .chart-container{
+      background:var(--card-bg);
+      padding:30px;
+      border-radius:20px;
+      box-shadow:0 10px 25px var(--shadow);
+      margin-bottom:50px;
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));
+      gap:20px;
+    }
+    .card{
+      background:var(--card-bg);
+      border-radius:20px;
+      padding:20px;
+      box-shadow:0 10px 20px var(--shadow);
+      transition:transform .3s;
+    }
+    .card:hover{
+      transform:translateY(-8px);
+    }
+    .card h3{
+      color:var(--purple);
+      margin-bottom:10px;
+    }
+    .card ul{
+      margin-left:20px;
+      line-height:1.6;
+    }
+    @keyframes fadeIn{
+      from{opacity:0;transform:translateY(20px);}
+      to{opacity:1;transform:translateY(0);}
+    }
+    @media (max-width:768px){
+      .tabs{flex-direction:column;align-items:center;}
+      .tab-btn{width:80%;}
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="logo">Finder</div>
+  <nav>
+    <a href="project.html">Home</a>
+    <a href="test.html">Psychometric Test</a>
+    <a href="trends.html">Trends</a>
+    <a href="career path.html">Career Path</a>
+     <a href="college predictor.html">College Predictor</a>
+    <a href="about .html">About</a>
+  </nav>
+</header>
+<div class="container">
+  <h1>Career Trends 2025 🌟</h1>
+  <p class="desc">Explore the latest global and regional career trends based on 2025 reports. Interactive charts show projected job growth!</p>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="global">Global Trends</button>
+    <button class="tab-btn" data-tab="india">India</button>
+    <button class="tab-btn" data-tab="usa">USA</button>
+    <button class="tab-btn" data-tab="europe">Europe Green</button>
+  </div>
+  <div id="global" class="tab-content active">
+    <div class="chart-container">
+      <canvas id="globalChart"></canvas>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>AI & Tech Specialists 🚀</h3>
+        <ul>
+          <li>Fastest growing globally (WEF 2025).</li>
+          <li>High demand in AI, cybersecurity, and data roles.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Healthcare & Care Roles ❤️</h3>
+        <ul>
+          <li>Nursing, therapy, and social work surging due to aging populations.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Renewable Energy Engineers 🌱</h3>
+        <ul>
+          <li>Driven by climate goals and green transition.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Declining: Clerical & Routine Tasks 📉</h3>
+        <ul>
+          <li>Automation displacing administrative and repetitive roles.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div id="india" class="tab-content">
+    <div class="chart-container">
+      <canvas id="indiaChart"></canvas>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>AI & Cybersecurity 🔒</h3>
+        <ul>
+          <li>Top demand in 2025 tech hubs.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cloud & Data Science 👩‍💻</h3>
+        <ul>
+          <li>Booming with high salaries.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Full Stack Developers 💻</h3>
+        <ul>
+          <li>Massive hiring in digital transformation.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div id="usa" class="tab-content">
+    <div class="chart-container">
+      <canvas id="usaChart"></canvas>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Nurse Practitioners & Healthcare 🩺</h3>
+        <ul>
+          <li>#1 best job 2025 (U.S. News).</li>
+          <li>Strong growth and high pay.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Software Developers 💻</h3>
+        <ul>
+          <li>Huge projected openings.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div id="europe" class="tab-content">
+    <div class="chart-container">
+      <canvas id="europeChart"></canvas>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h3>Renewable Energy & Sustainability 🌱</h3>
+        <ul>
+          <li>Millions of new green jobs by 2030.</li>
+          <li>EU Green Deal driving demand.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Environmental Engineers ♻️</h3>
+        <ul>
+          <li>Rising across EU for climate goals.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  // Tab switching
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    });
+  });
+
+  // Define CSS variables in JS for Chart.js
+  const rootStyles = getComputedStyle(document.documentElement);
+  const peach = rootStyles.getPropertyValue('--peach').trim();
+  const lightYellow = rootStyles.getPropertyValue('--light-yellow').trim();
+  const purple = rootStyles.getPropertyValue('--purple').trim();
+
+  // Common options
+  const commonOptions = { responsive: true, plugins: { legend: { position: 'top' } } };
+
+  // Global Chart
+  new Chart(document.getElementById('globalChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2020', '2022', '2024', '2026', '2028', '2030'],
+      datasets: [{
+        label: 'AI & Tech Growth',
+        data: [100, 150, 220, 320, 450, 600],
+        borderColor: peach,
+        backgroundColor: 'rgba(255,140,0,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Healthcare Growth',
+        data: [120, 140, 170, 210, 260, 320],
+        borderColor: lightYellow,
+        backgroundColor: 'rgba(255,214,10,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Green Energy Growth',
+        data: [80, 120, 180, 260, 380, 520],
+        borderColor: purple,
+        backgroundColor: 'rgba(200,182,255,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Routine Admin Decline',
+        data: [200, 180, 150, 120, 90, 60],
+        borderColor: '#888',
+        backgroundColor: 'rgba(136,136,136,0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: commonOptions
+  });
+
+  // India Chart
+  new Chart(document.getElementById('indiaChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2022', '2023', '2024', '2025', '2026'],
+      datasets: [{
+        label: 'AI & Cybersecurity',
+        data: [80, 120, 180, 260, 350],
+        borderColor: peach,
+        backgroundColor: 'rgba(255,140,0,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Cloud & Data Science',
+        data: [70, 100, 150, 220, 300],
+        borderColor: lightYellow,
+        backgroundColor: 'rgba(255,214,10,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Full Stack Dev',
+        data: [90, 130, 190, 270, 360],
+        borderColor: purple,
+        backgroundColor: 'rgba(200,182,255,0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: commonOptions
+  });
+
+  // USA Chart
+  new Chart(document.getElementById('usaChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2023', '2025', '2027', '2029', '2031'],
+      datasets: [{
+        label: 'Healthcare Professionals',
+        data: [150, 200, 260, 330, 410],
+        borderColor: lightYellow,
+        backgroundColor: 'rgba(255,214,10,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Software Developers',
+        data: [180, 240, 310, 390, 480],
+        borderColor: peach,
+        backgroundColor: 'rgba(255,140,0,0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: commonOptions
+  });
+
+  // Europe Chart
+  new Chart(document.getElementById('europeChart').getContext('2d'), {
+    type: 'line',
+    data: {
+      labels: ['2020', '2022', '2024', '2026', '2028', '2030'],
+      datasets: [{
+        label: 'Green Energy Jobs',
+        data: [100, 140, 200, 280, 380, 500],
+        borderColor: purple,
+        backgroundColor: 'rgba(200,182,255,0.2)',
+        fill: true,
+        tension: 0.4
+      }, {
+        label: 'Environmental Engineering',
+        data: [90, 130, 180, 250, 340, 450],
+        borderColor: lightYellow,
+        backgroundColor: 'rgba(255,214,10,0.2)',
+        fill: true,
+        tension: 0.4
+      }]
+    },
+    options: commonOptions
+  });
+</script>
+</body>
+</html>
